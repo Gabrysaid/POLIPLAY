@@ -4,7 +4,7 @@ Colección de juegos para teléfono en una sola página, sin anuncios.
 
 **Jugar:** https://gabrysaid.github.io/POLIPLAY/
 
-- **Taller:** conecta 3 con niveles infinitos.
+- **Engranes:** junta 3 en línea o 4 en cuadro, con niveles infinitos que puedes repetir hasta sacar 3 estrellas.
 - **Ajedrez:** contra la máquina, dos en el mismo teléfono o en línea con código de sala.
 - **Sudoku:** fácil, medio y difícil, con niveles infinitos.
 - **Buscaminas:** tres dificultades, siempre se resuelve sin adivinar.
