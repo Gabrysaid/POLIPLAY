@@ -497,8 +497,10 @@ async function peerLink(role,code,hear,say){if(!window.Peer)await new Promise((o
  const wire=c=>{cs.set(c,null);c.on('open',()=>last&&c.send(last));c.on('data',d=>{cs.set(c,d);tell()});const end=()=>{if(!cs.delete(c))return;tell();if(role==='g'&&!dead)setTimeout(dial,2500)};c.on('close',end);c.on('error',end)};
  const dial=()=>{if(!dead&&!cs.size&&!peer.destroyed)wire(peer.connect(id,{reliable:true}))};
  peer.on('error',e=>{if(e.type==='peer-unavailable'){cs.clear();setTimeout(dial,2500)}});
- peer.on('connection',wire);peer.on('disconnected',()=>{if(!dead)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});if(role==='g')dial();
- return{send:st=>{last=st;cs.forEach((_,c)=>c.open&&c.send(st))},poke:tell,close:()=>{dead=true;peer.destroy()}}}
+ peer.on('connection',wire);
+ // Al volver de otra app (WhatsApp, por ejemplo) se recupera la sala con el mismo código
+ const fix=()=>{if(dead)return clearInterval(tk);if(document.hidden)return;if(peer.destroyed){clearInterval(tk);net.start(role,code)}else if(peer.disconnected)try{peer.reconnect()}catch(e){}else if(role==='g')dial()},tk=setInterval(fix,3000);document.addEventListener('visibilitychange',fix);if(role==='g')dial();
+ return{send:st=>{last=st;cs.forEach((_,c)=>c.open&&c.send(st))},poke:tell,close:()=>{dead=true;clearInterval(tk);document.removeEventListener('visibilitychange',fix);peer.destroy()}}}
 
 addEventListener('pagehide',()=>{try{net.link?.close()}catch(e){}});addEventListener('pageshow',e=>{if(e.persisted&&S.c.mode==='net')location.reload()});
 
