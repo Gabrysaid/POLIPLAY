@@ -14,3 +14,5 @@ Colección de juegos para teléfono en una sola página, sin anuncios.
 La máquina del ajedrez y del billar corre en el teléfono del jugador. El modo en línea conecta a los dos jugadores con [PeerJS](https://peerjs.com) (licencia MIT, incluido en `peerjs.min.js`).
 
 Todo el juego está en `index.html`. Al subir cambios a `main`, la página y las apps instaladas se actualizan al volver a abrirse con internet.
+
+Cada juego tiene su propia música original, hecha con sintetizador en el momento. El botón de arriba cambia entre música y efectos, solo efectos y silencio.
